@@ -181,8 +181,8 @@ h1 .lm{color:var(--lime)}
 .offer ul{list-style:none;margin-bottom:28px}
 .offer li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px;display:flex;gap:10px}
 .offer.hot li{border-color:rgba(255,255,255,.35)}
-.offer li::before{content:"◆";color:var(--lime);font-size:10px;margin-top:4px}
-.offer.hot li::before{color:#ffffff}
+.offer li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--lime);transform:rotate(45deg);margin-top:7px;flex:none}
+.offer.hot li::before{background:#ffffff}
 .offer .cta{margin-top:auto;font-weight:700;display:inline-flex;gap:8px}
 @media(max-width:920px){.offers{grid-template-columns:1fr}}
 
@@ -203,7 +203,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;position:relative;z-
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 .proj{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-.proj a,.proj div.pcard{border:1px solid var(--line);border-radius:20px;padding:24px;background:linear-gradient(160deg,rgba(139,124,255,.12),rgba(56,225,255,.04));text-decoration:none;color:inherit;display:block;transition:transform .25s,border-color .25s}
+.proj a,.proj div.projcard{border:1px solid var(--line);border-radius:20px;padding:24px;background:linear-gradient(160deg,rgba(139,124,255,.12),rgba(56,225,255,.04));text-decoration:none;color:inherit;display:block;transition:transform .25s,border-color .25s}
 .proj a:hover{transform:translateY(-4px);border-color:var(--lime)}
 .proj h3{font-family:Anton,sans-serif;font-size:26px;letter-spacing:.5px;text-transform:uppercase;margin:6px 0 8px}
 .proj p{color:var(--muted,#a7a7c2);font-size:15px;line-height:1.55}
@@ -232,7 +232,7 @@ main,header,footer{position:relative;z-index:1}
 h2{position:relative}
 h2::after{content:"";display:block;height:5px;width:0;margin-top:16px;border-radius:3px;background:linear-gradient(90deg,var(--lime),var(--violet));transition:width 1s cubic-bezier(.2,.9,.25,1) .25s}
 h2.in::after{width:130px}
-.proj a,.proj div.pcard,.vid,.card,.build,.offer{transition:transform .3s cubic-bezier(.2,.9,.3,1.4),border-color .25s,box-shadow .3s;will-change:transform}
+.proj a,.proj div.projcard,.vid,.card,.build,.offer{transition:transform .3s cubic-bezier(.2,.9,.3,1.4),border-color .25s,box-shadow .3s;will-change:transform}
 .proj a:hover,.vid:hover,.card:hover,.build:hover,.offer:hover{box-shadow:0 22px 44px rgba(0,0,0,.45),0 0 0 1px rgba(139,124,255,.35)}
 .vid .play{animation:pulse 2.2s infinite}
 .vid:hover .play{transform:scale(1.12)}
@@ -262,7 +262,7 @@ header{background:rgba(247,244,236,.82)}
 .build p{color:var(--muted)}
 .contact .box{background:linear-gradient(150deg,#ffffff,#efe9ff)}
 .contact .box::after{-webkit-text-stroke:1px rgba(26,22,51,.14)}
-.proj a,.proj div.pcard{background:linear-gradient(160deg,#ffffff,#f0ebff);box-shadow:0 10px 30px rgba(26,22,51,.06)}
+.proj a,.proj div.projcard{background:linear-gradient(160deg,#ffffff,#f0ebff);box-shadow:0 10px 30px rgba(26,22,51,.06)}
 .vid{background:linear-gradient(150deg,#efe9ff,#dff5fb);box-shadow:0 10px 30px rgba(26,22,51,.07)}
 .vid .play i{border-left-color:#ffffff}
 .orb{opacity:.28}
@@ -271,6 +271,7 @@ header{background:rgba(247,244,236,.82)}
 .proj a:hover,.vid:hover,.card:hover,.build:hover,.offer:hover{box-shadow:0 22px 44px rgba(108,77,255,.22),0 0 0 1px rgba(108,77,255,.35)}
 .offer{background:linear-gradient(160deg,#ffffff,#f3efff)}
 .pcard{background:#ffffff}
+.pcard .cat{background:rgba(255,255,255,.92);color:var(--lime);box-shadow:0 6px 18px rgba(0,0,0,.18)}
 </style>
 </head>
 <body>
@@ -279,14 +280,14 @@ header{background:rgba(247,244,236,.82)}
 <header><div class="hbar">
   <a class="logo" href="#top">AYOADHE<b>.</b></a>
   <nav><a href="#projects">Projects</a><a href="#proof">Numbers</a><a href="#videos">Videos</a><a href="#hackathons">Hackathons</a><a href="#services">Services</a><a href="#offers">Work with me</a></nav>
-  <a class="hire" href="https://t.me/ayoadhe" target="_blank" rel="noopener">Hire me →</a>
+  <a class="hire" href="https://t.me/ayoadhe" target="_blank" rel="noopener">Hire me</a>
 </div></header>
 
 <main id="top">
   <!-- HERO -->
   <div class="wrap hero"><div class="hero-grid">
     <div>
-      <span class="badge mono"><span class="dot"></span> web3 ☆ ai ☆ marketer ☆ dm for collabs</span>
+      <span class="badge mono"><span class="dot"></span> web3 / ai / marketer / dm for collabs</span>
       <h1>
         <span class="row"><span class="inner">Abdul</span></span>
         <span class="row"><span class="inner"><span class="out">Basit</span><span class="lm">.</span></span></span>
@@ -294,7 +295,7 @@ header{background:rgba(247,244,236,.82)}
       <div class="rolebar"><span class="is">I am your</span><span id="role">growth marketer</span></div>
       <p class="lead">Creator at <b>Gambit &amp; 1win</b>. I make Web3 and AI projects hard to scroll past — <b>referral campaigns, threads, motion, clips and creator tools</b> that turn attention into signups. Receipts below, not promises.</p>
       <div class="btns">
-        <a class="btn lime" href="https://t.me/ayoadhe" target="_blank" rel="noopener">Start a campaign →</a>
+        <a class="btn lime" href="https://t.me/ayoadhe" target="_blank" rel="noopener">Start a campaign</a>
         <a class="btn ghost" href="#proof">See the receipts</a>
       </div>
       <div class="hero-meta">
@@ -320,16 +321,16 @@ header{background:rgba(247,244,236,.82)}
     <h2 class="reveal">Brands that<br><span class="lm">trusted the push.</span></h2>
     <p class="sub reveal">Prediction markets, perps, AI tools, creator platforms and casino — growth, content and motion across all of them.</p>
     <div class="proj">
-      <div class="pcard reveal"><span class="role">Creator</span><h3>Gambit</h3><p>Creator content for the prediction-markets platform.</p></div>
-      <div class="pcard reveal"><span class="role">Creator · Clipping</span><h3>1win</h3><p>Campaign clips and creator content for the casino brand.</p></div>
-      <div class="pcard reveal"><span class="role">Referral growth</span><h3>Wahoo Predict</h3><p>556 people invited, 705 USDT earned, rank #26.</p></div>
-      <div class="pcard reveal"><span class="role">Referral growth</span><h3>Crowtado</h3><p>238 signups driven to the AI-tasks platform.</p></div>
-      <div class="pcard reveal"><span class="role">Referral growth</span><h3>Gib.work</h3><p>360 referrals in the funnel at $1,000 per referral.</p></div>
-      <div class="pcard reveal"><span class="role">Referral growth</span><h3>Ngoat</h3><p>269 referrals driven into the trading game.</p></div>
-      <div class="pcard reveal"><span class="role">Creator onboarding</span><h3>Traction</h3><p>51 creators brought on, all organic.</p></div>
-      <div class="pcard reveal"><span class="role">Creator onboarding</span><h3>Pleco Creators</h3><p>49 creators approved from 151 applications.</p></div>
-      <div class="pcard reveal"><span class="role">Motion graphics</span><h3>Monica</h3><p>Campaign motion graphics and clips for the money app.</p></div>
-      <div class="pcard reveal"><span class="role">Motion graphics</span><h3>Bagel Win</h3><p>Campaign motion graphics and clips.</p></div>
+      <div class="projcard reveal"><span class="role">Creator</span><h3>Gambit</h3><p>Creator content for the prediction-markets platform.</p></div>
+      <div class="projcard reveal"><span class="role">Creator · Clipping</span><h3>1win</h3><p>Campaign clips and creator content for the casino brand.</p></div>
+      <div class="projcard reveal"><span class="role">Referral growth</span><h3>Wahoo Predict</h3><p>556 people invited, 705 USDT earned, rank #26.</p></div>
+      <div class="projcard reveal"><span class="role">Referral growth</span><h3>Crowtado</h3><p>238 signups driven to the AI-tasks platform.</p></div>
+      <div class="projcard reveal"><span class="role">Referral growth</span><h3>Gib.work</h3><p>360 referrals in the funnel at $1,000 per referral.</p></div>
+      <div class="projcard reveal"><span class="role">Referral growth</span><h3>Ngoat</h3><p>269 referrals driven into the trading game.</p></div>
+      <div class="projcard reveal"><span class="role">Creator onboarding</span><h3>Traction</h3><p>51 creators brought on, all organic.</p></div>
+      <div class="projcard reveal"><span class="role">Creator onboarding</span><h3>Pleco Creators</h3><p>49 creators approved from 151 applications.</p></div>
+      <div class="projcard reveal"><span class="role">Motion graphics</span><h3>Monica</h3><p>Campaign motion graphics and clips for the money app.</p></div>
+      <div class="projcard reveal"><span class="role">Motion graphics</span><h3>Bagel Win</h3><p>Campaign motion graphics and clips.</p></div>
       <a class="reveal" href="https://clipforge.com.ng" target="_blank" rel="noopener"><span class="role">Founder · Builder</span><h3>ClipForge</h3><p>My own free AI clip maker and creator tools. clipforge.com.ng</p></a>
     </div>
   </div></section>
@@ -438,15 +439,15 @@ header{background:rgba(247,244,236,.82)}
       <article class="offer reveal"><h3>Referral Campaign</h3>
         <p>A funnel + content push designed around signups, not vanity metrics.</p>
         <ul><li>Campaign strategy &amp; funnel design</li><li>Launch threads &amp; copy</li><li>Community push</li></ul>
-        <a class="cta" href="https://t.me/ayoadhe" target="_blank" rel="noopener">Book this →</a></article>
+        <a class="cta" href="https://t.me/ayoadhe" target="_blank" rel="noopener">Book this</a></article>
       <article class="offer hot reveal"><h3>Launch Partner</h3>
         <p>The full stack for your launch window — one person, no hand-offs, story and growth aligned.</p>
         <ul><li>Growth plan + content engine</li><li>Motion graphics &amp; clips</li><li>Creator / referral activation</li></ul>
-        <a class="cta" href="https://t.me/ayoadhe" target="_blank" rel="noopener">Book this →</a></article>
+        <a class="cta" href="https://t.me/ayoadhe" target="_blank" rel="noopener">Book this</a></article>
       <article class="offer reveal"><h3>Motion &amp; Clips Pack</h3>
         <p>Campaign motion graphics and short-form clips built for X and TikTok.</p>
         <ul><li>Kinetic campaign pieces</li><li>Podcast / stream clipping</li><li>Hooks, captions, fast cuts</li></ul>
-        <a class="cta" href="https://t.me/ayoadhe" target="_blank" rel="noopener">Book this →</a></article>
+        <a class="cta" href="https://t.me/ayoadhe" target="_blank" rel="noopener">Book this</a></article>
     </div>
   </div></section>
 
@@ -457,7 +458,7 @@ header{background:rgba(247,244,236,.82)}
       <h2>Let's make<br><span class="lm">some noise.</span></h2>
       <p class="sub" style="margin-bottom:32px">Tell me what you're launching and who it's for. I'll come back with a plan that covers the story and the growth. Fastest reply on Telegram or X DM — @ayoadhe on both.</p>
       <div class="btns" style="margin-top:0;position:relative;z-index:2">
-        <a class="btn lime" href="https://t.me/ayoadhe" target="_blank" rel="noopener">Telegram · @ayoadhe →</a>
+        <a class="btn lime" href="https://t.me/ayoadhe" target="_blank" rel="noopener">Telegram · @ayoadhe</a>
         <a class="btn ghost" href="https://x.com/ayoadhe" target="_blank" rel="noopener">X DM · @ayoadhe</a>
       </div>
     </div>
@@ -551,7 +552,7 @@ $$('[data-count]').forEach(el=>cio.observe(el));
 addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
 addEventListener('pointermove',e=>{const g=$('#glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';
  const p=$('.portrait');if(p){const r=p.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const dx=(e.clientX-innerWidth/2)/innerWidth,dy=(e.clientY-innerHeight/2)/innerHeight;p.style.transform=`translate(${dx*14}px,${dy*10}px) rotate(${dx*1.4}deg)`;}}});
-$$('.proj a,.proj div.pcard,.vid,.card,.build,.offer').forEach(el=>{
+$$('.proj a,.proj div.projcard,.vid,.card,.build,.offer').forEach(el=>{
  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(800px) rotateX(${-y*6}deg) rotateY(${x*6}deg) translateY(-4px)`;});
  el.addEventListener('pointerleave',()=>el.style.transform='');});
 $$('.proj,.vids,.svc,.builds,.offers,.bento').forEach(g=>[...g.children].forEach((c,i)=>c.style.transitionDelay=(i%6*70)+'ms'));
