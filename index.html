@@ -217,12 +217,39 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;position:relative;z-
 .vid .watch{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-top:12px}
 @media(max-width:820px){.proj{grid-template-columns:1fr 1fr}.vids{grid-template-columns:1fr}}
 @media(max-width:540px){.proj{grid-template-columns:1fr}}
+
+/* --- motion upgrade --- */
+.sep{display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--violet);transform:rotate(45deg);vertical-align:middle}
+.vid .play i{display:block;width:0;height:0;border-left:17px solid #0b0b14;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--lime),var(--violet));z-index:99}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);opacity:.35;pointer-events:none;z-index:0}
+.orb.a{width:480px;height:480px;background:#4c3fd6;top:-160px;right:-120px;animation:drift 16s ease-in-out infinite alternate}
+.orb.b{width:420px;height:420px;background:#0e6f8e;bottom:-180px;left:-140px;animation:drift 20s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(-70px,60px) scale(1.15)}}
+main,header,footer{position:relative;z-index:1}
+.lm{background:linear-gradient(90deg,var(--lime),var(--violet),var(--lime));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+h2{position:relative}
+h2::after{content:"";display:block;height:5px;width:0;margin-top:16px;border-radius:3px;background:linear-gradient(90deg,var(--lime),var(--violet));transition:width 1s cubic-bezier(.2,.9,.25,1) .25s}
+h2.in::after{width:130px}
+.proj a,.proj div.pcard,.vid,.card,.build,.offer{transition:transform .3s cubic-bezier(.2,.9,.3,1.4),border-color .25s,box-shadow .3s;will-change:transform}
+.proj a:hover,.vid:hover,.card:hover,.build:hover,.offer:hover{box-shadow:0 22px 44px rgba(0,0,0,.45),0 0 0 1px rgba(139,124,255,.35)}
+.vid .play{animation:pulse 2.2s infinite}
+.vid:hover .play{transform:scale(1.12)}
+.vid .play{transition:transform .25s}
+.btn{transition:transform .25s cubic-bezier(.2,.9,.3,1.6),box-shadow .25s}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 30px rgba(139,124,255,.35)}
+.ticker:hover .track{animation-play-state:paused}
+.portrait{transition:transform .4s ease-out;will-change:transform}
+#glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(139,124,255,.14),transparent 65%);transform:translate(-50%,-50%);left:-600px;top:-600px}
+@media(hover:none){#glow{display:none}}
 </style>
 </head>
 <body>
+<div id="progress"></div><div class="orb a"></div><div class="orb b"></div><div id="glow"></div>
 
 <header><div class="hbar">
-  <a class="logo" href="#top">AYOADHE<b>◆</b></a>
+  <a class="logo" href="#top">AYOADHE<b>.</b></a>
   <nav><a href="#projects">Projects</a><a href="#proof">Numbers</a><a href="#videos">Videos</a><a href="#hackathons">Hackathons</a><a href="#services">Services</a><a href="#offers">Work with me</a></nav>
   <a class="hire" href="https://t.me/ayoadhe" target="_blank" rel="noopener">Hire me →</a>
 </div></header>
@@ -252,7 +279,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;position:relative;z-
       <div class="arch"><img src="assets/pfp.jpeg" alt="Abdulbasit character artwork"></div>
       <span class="sticker s1">Creator @ Gambit &amp; 1win</span>
       <span class="sticker s2">@ayoadhe · onchain</span>
-      <span class="sticker s3">web3 ☆ ai ☆ marketer</span>
+      <span class="sticker s3">web3 / ai / marketer</span>
     </div>
   </div></div>
 
@@ -275,7 +302,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;position:relative;z-
       <div class="pcard reveal"><span class="role">Creator onboarding</span><h3>Pleco Creators</h3><p>49 creators approved from 151 applications.</p></div>
       <div class="pcard reveal"><span class="role">Motion graphics</span><h3>Monica</h3><p>Campaign motion graphics and clips for the money app.</p></div>
       <div class="pcard reveal"><span class="role">Motion graphics</span><h3>Bagel Win</h3><p>Campaign motion graphics and clips.</p></div>
-      <a class="reveal" href="https://clipforge.com.ng" target="_blank" rel="noopener"><span class="role">Founder · Builder</span><h3>ClipForge</h3><p>My own free AI clip maker and creator tools. clipforge.com.ng ↗</p></a>
+      <a class="reveal" href="https://clipforge.com.ng" target="_blank" rel="noopener"><span class="role">Founder · Builder</span><h3>ClipForge</h3><p>My own free AI clip maker and creator tools. clipforge.com.ng</p></a>
     </div>
   </div></section>
 
@@ -340,16 +367,16 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;position:relative;z-
     <div class="builds">
       <a class="build reveal" href="https://unlockclipforge.vercel.app" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#1d1838,#0e0e16)">
         <div><p class="mono" style="color:var(--lime)">Web · Growth tool</p><h3>ClipForge Unlock</h3><p>A follow-to-unlock page gating ClipForge's free AI clip tools for creators. Built, deployed, live.</p></div>
-        <p class="go">unlockclipforge.vercel.app ↗</p></a>
+        <p class="go">unlockclipforge.vercel.app</p></a>
       <a class="build reveal" href="https://x.com/ayoadhe/status/2120571364235219009" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#241a3d,#0e0e16)">
         <div><p class="mono" style="color:var(--violet)">Software · Clipping</p><h3>Auto-Clipping Software</h3><p>Paste a stream or Drive link — it finds the best moments from your campaign brief and clips them. Free, no API needed.</p></div>
-        <p class="go">demo on x ↗</p></a>
+        <p class="go">demo on x</p></a>
       <a class="build reveal" href="https://x.com/ayoadhe/status/2121173725513167298" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#0e2a33,#0e0e16)">
         <div><p class="mono" style="color:var(--violet)">AI Tools · Creators</p><h3>12 Creator Tools</h3><p>Script-to-video and 11 more tools for faceless and AI video creators, each with a full guide.</p></div>
-        <p class="go">see it on x ↗</p></a>
+        <p class="go">see it on x</p></a>
       <a class="build reveal" href="https://github.com/HATWHY4041" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#0e2233,#0e0e16)">
         <div><p class="mono" style="color:var(--lime)">Code · Experiments</p><h3>GitHub Builds</h3><p>Web3 tools and experiments — prediction markets, payments, games and creator utilities.</p></div>
-        <p class="go">github.com/hatwhy4041 ↗</p></a>
+        <p class="go">github.com/hatwhy4041</p></a>
     </div>
   </div></section>
 
@@ -412,11 +439,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;position:relative;z-
 <footer><div class="wrap foot">
   <span>© 2026 Abdulbasit</span>
   <span class="mono">Growth · Content · Motion · Clips · Tools</span>
-  <a href="#top">Back to top ↑</a>
+  <a href="#top">Back to top</a>
 </div></footer>
 
 <div class="modal" id="modal" role="dialog" aria-label="Proof screenshot">
-  <button id="modalClose">Close ✕</button>
+  <button id="modalClose">Close</button>
   <img id="modalImg" alt="Proof screenshot">
 </div>
 
@@ -430,7 +457,7 @@ setInterval(()=>{ri=(ri+1)%roles.length;roleEl.classList.remove('pop');void role
 
 /* ticker */
 const items=['Wahoo Predict','Ngoat','Gib.work','Traction','Pleco Creators','Crowtado','Gambit','1win','ClipForge'];
-const seq=items.map(t=>`<span>${t}<i>◆</i></span>`).join('');
+const seq=items.map(t=>`<span>${t}<i class="sep"></i></span>`).join('');
 $('#ticker').innerHTML=seq+seq;
 
 /* proof bento */
@@ -447,7 +474,7 @@ $('#bento').innerHTML=proof.map(p=>`
   <div class="shot"><img src="${p.img}" alt="${p.name} proof" loading="lazy"><span class="cat mono">${p.cat}</span></div>
   <div class="body"><h3>${p.name}</h3>
    <div class="nums">${p.nums.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
-   <div class="plinks"><button data-proof="${p.img}">See proof</button><a href="${p.x}" target="_blank" rel="noopener">Post on X ↗</a></div>
+   <div class="plinks"><button data-proof="${p.img}">See proof</button><a href="${p.x}" target="_blank" rel="noopener">Post on X</a></div>
   </div>
  </article>`).join('');
 
@@ -465,7 +492,7 @@ $('#wall').innerHTML=wall.map(w=>`
   <span class="date mono">${w.d}</span>
   <span><h3>${w.t}</h3><p>${w.p}</p></span>
   <span class="metric"><b>${w.m}</b><span>${w.ml}</span></span>
-  <span class="arr">↗</span>
+  <span class="arr"></span>
  </a>`).join('');
 
 
@@ -477,9 +504,9 @@ const vids=[
 ];
 $('#vids').innerHTML=vids.map(v=>`
  <a class="vid reveal" href="${v.u}" target="_blank" rel="noopener">
-  <span class="play">▶</span>
+  <span class="play"><i></i></span>
   <h3>${v.t}</h3><p>${v.p}</p>
-  <span class="watch">Watch on X ↗</span>
+  <span class="watch">Watch on X</span>
  </a>`).join('');
 
 /* reveal + count-up */
@@ -490,6 +517,16 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
  const tick=t=>{const p=Math.min((t-t0)/1500,1);e.target.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(tick);};
  requestAnimationFrame(tick);}),{threshold:.5});
 $$('[data-count]').forEach(el=>cio.observe(el));
+
+
+/* motion upgrade: progress, glow, tilt, parallax, stagger */
+addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
+addEventListener('pointermove',e=>{const g=$('#glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px';
+ const p=$('.portrait');if(p){const r=p.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){const dx=(e.clientX-innerWidth/2)/innerWidth,dy=(e.clientY-innerHeight/2)/innerHeight;p.style.transform=`translate(${dx*14}px,${dy*10}px) rotate(${dx*1.4}deg)`;}}});
+$$('.proj a,.proj div.pcard,.vid,.card,.build,.offer').forEach(el=>{
+ el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(800px) rotateX(${-y*6}deg) rotateY(${x*6}deg) translateY(-4px)`;});
+ el.addEventListener('pointerleave',()=>el.style.transform='');});
+$$('.proj,.vids,.svc,.builds,.offers,.bento').forEach(g=>[...g.children].forEach((c,i)=>c.style.transitionDelay=(i%6*70)+'ms'));
 
 /* proof modal */
 const modal=$('#modal'),modalImg=$('#modalImg');
