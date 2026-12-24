@@ -11,7 +11,7 @@
 <style>
 :root{
   --bg:#08080d; --bg2:#0e0e16; --panel:#12121d; --panel2:#171726;
-  --cream:#f2efe4; --muted:#a7a49b; --lime:#c8f542; --violet:#8b7cff; --coral:#ff6b4a;
+  --cream:#f2efe4; --muted:#a7a49b; --lime:#8b7cff; --violet:#38e1ff; --coral:#ff6b4a;
   --line:rgba(242,239,228,.12); --radius:22px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
@@ -19,13 +19,13 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--cream);font-family:'Space Grotesk',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
   background:
-   radial-gradient(700px 420px at 85% -5%,rgba(139,124,255,.22),transparent 60%),
-   radial-gradient(640px 420px at -10% 32%,rgba(200,245,66,.10),transparent 60%),
+   radial-gradient(700px 420px at 85% -5%,rgba(56,225,255,.16),transparent 60%),
+   radial-gradient(640px 420px at -10% 32%,rgba(139,124,255,.10),transparent 60%),
    radial-gradient(760px 520px at 110% 78%,rgba(255,107,74,.10),transparent 60%);}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
   background-image:linear-gradient(rgba(242,239,228,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(242,239,228,.035) 1px,transparent 1px);
   background-size:72px 72px;mask-image:linear-gradient(to bottom,black,transparent 70%)}
-::selection{background:var(--lime);color:#0a0f02}
+::selection{background:var(--lime);color:#ffffff}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
 .mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.14em;font-size:11.5px}
@@ -48,8 +48,8 @@ header{position:fixed;inset:0 0 auto;z-index:60;background:rgba(8,8,13,.72);back
 nav{display:flex;gap:30px}
 nav a{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);transition:.2s}
 nav a:hover{color:var(--lime)}
-.hire{background:var(--lime);color:#0a0f02;font-weight:700;border-radius:999px;padding:10px 22px;font-size:14px;transition:.2s}
-.hire:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(200,245,66,.35)}
+.hire{background:var(--lime);color:#ffffff;font-weight:700;border-radius:999px;padding:10px 22px;font-size:14px;transition:.2s}
+.hire:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(139,124,255,.35)}
 @media(max-width:820px){nav{display:none}}
 
 /* hero */
@@ -57,7 +57,7 @@ nav a:hover{color:var(--lime)}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;width:100%}
 .badge{display:inline-flex;gap:10px;align-items:center;border:1px solid var(--line);background:rgba(242,239,228,.05);border-radius:999px;padding:9px 17px}
 .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 1.8s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,245,66,.5)}70%{box-shadow:0 0 0 9px rgba(200,245,66,0)}100%{box-shadow:0 0 0 0 rgba(200,245,66,0)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(139,124,255,.5)}70%{box-shadow:0 0 0 9px rgba(139,124,255,0)}100%{box-shadow:0 0 0 0 rgba(139,124,255,0)}}
 h1{font-size:clamp(74px,12.5vw,168px);margin:28px 0 4px}
 h1 .row{display:block;overflow:hidden}
 h1 .inner{display:block;animation:up 1s cubic-bezier(.2,.9,.25,1) both}
@@ -67,32 +67,32 @@ h1 .out{color:transparent;-webkit-text-stroke:2px var(--cream)}
 h1 .lm{color:var(--lime)}
 .rolebar{display:flex;align-items:center;gap:14px;margin:20px 0 24px;flex-wrap:wrap}
 .rolebar .is{color:var(--muted);font-size:17px}
-#role{background:var(--violet);color:#fff;font-weight:700;border-radius:10px;padding:7px 16px;font-size:17px;display:inline-block;transform:rotate(-1.2deg)}
+#role{background:var(--violet);color:#052630;font-weight:700;border-radius:10px;padding:7px 16px;font-size:17px;display:inline-block;transform:rotate(-1.2deg)}
 #role.pop{animation:pop .5s cubic-bezier(.2,1.5,.3,1)}
 @keyframes pop{0%{transform:rotate(2deg) scale(.82)}100%{transform:rotate(-1.2deg) scale(1)}}
 .lead{color:var(--muted);font-size:17.5px;line-height:1.72;max-width:540px}
 .lead b{color:var(--cream)}
 .btns{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
 .btn{border-radius:999px;padding:16px 32px;font-weight:700;font-size:15.5px;transition:.22s;display:inline-flex;gap:9px;align-items:center}
-.btn.lime{background:var(--lime);color:#0a0f02}
-.btn.lime:hover{transform:translateY(-3px) rotate(-.6deg);box-shadow:0 16px 36px rgba(200,245,66,.32)}
+.btn.lime{background:var(--lime);color:#ffffff}
+.btn.lime:hover{transform:translateY(-3px) rotate(-.6deg);box-shadow:0 16px 36px rgba(139,124,255,.32)}
 .btn.ghost{border:1.5px solid rgba(242,239,228,.35)}
 .btn.ghost:hover{border-color:var(--lime);color:var(--lime);transform:translateY(-3px)}
 .hero-meta{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}
 .hero-meta div b{font-family:'Anton',sans-serif;font-size:27px;display:block;letter-spacing:.02em}
 .hero-meta div span{color:var(--muted);font-size:12.5px}
 .portrait{position:relative;justify-self:center;width:min(420px,88vw)}
-.portrait .arch{border-radius:210px 210px 26px 26px;overflow:hidden;border:1.5px solid rgba(200,245,66,.45);box-shadow:0 40px 90px rgba(0,0,0,.55)}
+.portrait .arch{border-radius:210px 210px 26px 26px;overflow:hidden;border:1.5px solid rgba(139,124,255,.45);box-shadow:0 40px 90px rgba(0,0,0,.55)}
 .portrait img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover;object-position:top;filter:saturate(1.05)}
-.sticker{position:absolute;background:var(--lime);color:#0a0f02;font-weight:700;border-radius:12px;padding:10px 16px;font-size:13.5px;box-shadow:0 14px 30px rgba(0,0,0,.4);animation:float 5s ease-in-out infinite}
+.sticker{position:absolute;background:var(--lime);color:#ffffff;font-weight:700;border-radius:12px;padding:10px 16px;font-size:13.5px;box-shadow:0 14px 30px rgba(0,0,0,.4);animation:float 5s ease-in-out infinite}
 .sticker.s1{top:9%;left:-9%;transform:rotate(-7deg)}
 .sticker.s2{bottom:13%;right:-8%;background:var(--cream);transform:rotate(5deg);animation-delay:1.4s}
-.sticker.s3{bottom:-4%;left:6%;background:var(--violet);color:#fff;transform:rotate(-3deg);animation-delay:2.4s}
+.sticker.s3{bottom:-4%;left:6%;background:var(--violet);color:#052630;transform:rotate(-3deg);animation-delay:2.4s}
 @keyframes float{0%,100%{margin-top:0}50%{margin-top:-11px}}
 @media(max-width:920px){.hero-grid{grid-template-columns:1fr}.portrait{margin-top:16px}}
 
 /* ticker */
-.ticker{background:var(--lime);color:#0a0f02;transform:rotate(-1.3deg) scale(1.03);overflow:hidden;padding:13px 0;position:relative;z-index:3;box-shadow:0 18px 44px rgba(0,0,0,.4)}
+.ticker{background:var(--lime);color:#ffffff;transform:rotate(-1.3deg) scale(1.03);overflow:hidden;padding:13px 0;position:relative;z-index:3;box-shadow:0 18px 44px rgba(0,0,0,.4)}
 .ticker .track{display:inline-flex;gap:42px;padding-right:42px;white-space:nowrap;animation:mq 24s linear infinite;font-family:'Anton',sans-serif;font-size:21px;letter-spacing:.05em;text-transform:uppercase}
 .ticker span{display:inline-flex;gap:42px;align-items:center}
 .ticker i{font-style:normal}
@@ -101,8 +101,8 @@ h1 .lm{color:var(--lime)}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
 .card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:34px;transition:.3s;position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;inset:auto -30% -55% auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,var(--glow,rgba(200,245,66,.16)),transparent 65%)}
-.card:hover{transform:translateY(-6px);border-color:rgba(200,245,66,.45)}
+.card::before{content:"";position:absolute;inset:auto -30% -55% auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,var(--glow,rgba(139,124,255,.16)),transparent 65%)}
+.card:hover{transform:translateY(-6px);border-color:rgba(139,124,255,.45)}
 .card .no{font-family:'Space Mono',monospace;color:var(--lime);font-size:13px}
 .card h3{font-family:'Anton',sans-serif;font-size:33px;text-transform:uppercase;letter-spacing:.02em;margin:16px 0 12px;font-weight:400}
 .card p{color:var(--muted);line-height:1.7;font-size:15.5px;position:relative;z-index:1}
@@ -111,7 +111,7 @@ h1 .lm{color:var(--lime)}
 @media(max-width:820px){.svc{grid-template-columns:1fr}}
 
 /* numbers band */
-.band{margin-top:56px;background:var(--lime);color:#0a0f02;border-radius:28px;padding:44px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;transform:rotate(-.5deg);box-shadow:0 30px 70px rgba(200,245,66,.14)}
+.band{margin-top:56px;background:var(--lime);color:#ffffff;border-radius:28px;padding:44px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;transform:rotate(-.5deg);box-shadow:0 30px 70px rgba(139,124,255,.14)}
 .band .big{font-family:'Anton',sans-serif;font-size:clamp(40px,5vw,64px);line-height:1}
 .band .big small{font-size:.42em}
 .band p{font-weight:600;font-size:14px;margin-top:9px;opacity:.78;line-height:1.45}
@@ -127,7 +127,7 @@ h1 .lm{color:var(--lime)}
 .pcard.wide .shot{height:230px}
 .pcard .shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .55s}
 .pcard:hover .shot img{transform:scale(1.07)}
-.pcard .cat{position:absolute;top:14px;left:14px;background:rgba(8,8,13,.82);color:var(--lime);border:1px solid rgba(200,245,66,.4);padding:6px 12px;border-radius:999px}
+.pcard .cat{position:absolute;top:14px;left:14px;background:rgba(8,8,13,.82);color:var(--lime);border:1px solid rgba(139,124,255,.4);padding:6px 12px;border-radius:999px}
 .pcard .body{padding:24px}
 .pcard h3{font-family:'Anton',sans-serif;font-size:27px;text-transform:uppercase;letter-spacing:.02em;font-weight:400}
 .nums{display:flex;gap:26px;flex-wrap:wrap;margin:16px 0 18px}
@@ -150,7 +150,7 @@ h1 .lm{color:var(--lime)}
 .xrow .metric b{font-family:'Anton',sans-serif;font-size:23px;color:var(--lime);display:block;letter-spacing:.02em}
 .xrow .metric span{color:var(--muted);font-size:11.5px}
 .xrow .arr{width:44px;height:44px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:18px;transition:.25s}
-.xrow:hover .arr{background:var(--lime);color:#0a0f02;border-color:var(--lime);transform:rotate(45deg)}
+.xrow:hover .arr{background:var(--lime);color:#ffffff;border-color:var(--lime);transform:rotate(45deg)}
 @media(max-width:760px){.xrow{grid-template-columns:1fr auto}.xrow .date{display:none}.xrow .metric{display:none}}
 
 /* builds */
@@ -166,23 +166,23 @@ h1 .lm{color:var(--lime)}
 /* offers */
 .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
 .offer{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:32px;transition:.3s;display:flex;flex-direction:column}
-.offer:hover{transform:translateY(-6px);border-color:rgba(200,245,66,.5)}
-.offer.hot{background:var(--lime);color:#0a0f02;transform:rotate(-1deg)}
+.offer:hover{transform:translateY(-6px);border-color:rgba(139,124,255,.5)}
+.offer.hot{background:var(--lime);color:#ffffff;transform:rotate(-1deg)}
 .offer.hot:hover{transform:rotate(0) translateY(-6px)}
 .offer h3{font-family:'Anton',sans-serif;font-size:29px;text-transform:uppercase;font-weight:400;line-height:1.08}
 .offer p{line-height:1.68;font-size:15px;margin:15px 0 22px;color:var(--muted)}
-.offer.hot p{color:rgba(10,15,2,.75)}
+.offer.hot p{color:rgba(255,255,255,.85)}
 .offer ul{list-style:none;margin-bottom:28px}
 .offer li{padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px;display:flex;gap:10px}
-.offer.hot li{border-color:rgba(10,15,2,.2)}
+.offer.hot li{border-color:rgba(255,255,255,.35)}
 .offer li::before{content:"◆";color:var(--lime);font-size:10px;margin-top:4px}
-.offer.hot li::before{color:#0a0f02}
+.offer.hot li::before{color:#ffffff}
 .offer .cta{margin-top:auto;font-weight:700;display:inline-flex;gap:8px}
 @media(max-width:920px){.offers{grid-template-columns:1fr}}
 
 /* contact */
 .contact{padding-bottom:80px}
-.contact .box{background:linear-gradient(150deg,#171726,#0d0d15);border:1px solid rgba(200,245,66,.35);border-radius:34px;padding:64px 48px;position:relative;overflow:hidden}
+.contact .box{background:linear-gradient(150deg,#171726,#0d0d15);border:1px solid rgba(139,124,255,.35);border-radius:34px;padding:64px 48px;position:relative;overflow:hidden}
 .contact .box::after{content:"AYOADHE";position:absolute;right:-14px;bottom:-38px;font-family:'Anton',sans-serif;font-size:150px;color:transparent;-webkit-text-stroke:1px rgba(242,239,228,.13);pointer-events:none}
 .contact h2{font-size:clamp(52px,9vw,116px)}
 footer{border-top:1px solid var(--line);padding:30px 0 42px;position:relative;z-index:2}
@@ -193,7 +193,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;position:relative;z-
 .modal{position:fixed;inset:0;background:rgba(4,4,8,.86);backdrop-filter:blur(8px);z-index:90;display:none;place-items:center;padding:24px}
 .modal.open{display:grid}
 .modal img{max-width:min(920px,94vw);max-height:84vh;border-radius:18px;border:1px solid var(--line)}
-.modal button{position:absolute;top:22px;right:22px;background:var(--lime);color:#0a0f02;border:none;border-radius:999px;padding:11px 22px;font-family:'Space Mono',monospace;cursor:pointer;font-weight:700}
+.modal button{position:absolute;top:22px;right:22px;background:var(--lime);color:#ffffff;border:none;border-radius:999px;padding:11px 22px;font-family:'Space Mono',monospace;cursor:pointer;font-weight:700}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -201,7 +201,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;position:relative;z-
 
 <header><div class="hbar">
   <a class="logo" href="#top">AYOADHE<b>◆</b></a>
-  <nav><a href="#services">Services</a><a href="#proof">Proof</a><a href="#xwall">On X</a><a href="#builds">Builds</a><a href="#offers">Work with me</a></nav>
+  <nav><a href="#proof">Proof</a><a href="#xwall">On X</a><a href="#services">Services</a><a href="#builds">Builds</a><a href="#offers">Work with me</a></nav>
   <a class="hire" href="https://t.me/ayoadhe" target="_blank" rel="noopener">Hire me →</a>
 </div></header>
 
@@ -209,13 +209,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;position:relative;z-
   <!-- HERO -->
   <div class="wrap hero"><div class="hero-grid">
     <div>
-      <span class="badge mono"><span class="dot"></span> Open for Web3 collabs — DM me</span>
+      <span class="badge mono"><span class="dot"></span> web3 ☆ ai ☆ marketer ☆ dm for collabs</span>
       <h1>
         <span class="row"><span class="inner">Abdul</span></span>
         <span class="row"><span class="inner"><span class="out">Basit</span><span class="lm">.</span></span></span>
       </h1>
       <div class="rolebar"><span class="is">I am your</span><span id="role">growth marketer</span></div>
-      <p class="lead">I make Web3 projects hard to scroll past — <b>referral campaigns, threads, motion and clips</b> that turn attention into signups, volume and community. Receipts below, not promises.</p>
+      <p class="lead">Creator at <b>Gambit &amp; 1win</b>. I make Web3 and AI projects hard to scroll past — <b>referral campaigns, threads, motion, clips and creator tools</b> that turn attention into signups. Receipts below, not promises.</p>
       <div class="btns">
         <a class="btn lime" href="https://t.me/ayoadhe" target="_blank" rel="noopener">Start a campaign →</a>
         <a class="btn ghost" href="#proof">See the receipts</a>
@@ -236,34 +236,6 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;position:relative;z-
 
   <div class="ticker"><div class="track" id="ticker"></div></div>
 
-  <!-- SERVICES -->
-  <section id="services"><div class="wrap">
-    <p class="kicker mono reveal">What I do</p>
-    <h2 class="reveal">Two crafts.<br><span class="out">One goal:</span> <span class="lm">growth.</span></h2>
-    <p class="sub reveal">Most projects hire a marketer and a writer separately, then wonder why the story and the funnel don't match. I run both — plus the motion, clips and tools that make people stop and sign up.</p>
-    <div class="svc">
-      <article class="card reveal"><span class="no">/ 01</span><h3>Referral Growth</h3>
-        <p>Referral funnels, launch strategy and community pushes for prediction markets, DeFi and AI projects — designed around one number: signups.</p>
-        <div class="tags"><span>Referral campaigns</span><span>Launch strategy</span><span>Community growth</span></div></article>
-      <article class="card reveal" style="--glow:rgba(139,124,255,.2)"><span class="no">/ 02</span><h3>Content &amp; Threads</h3>
-        <p>X threads, explainers and launch copy that make complex protocols simple enough to read to the end — and share.</p>
-        <div class="tags"><span>X threads</span><span>Explainers</span><span>Launch copy</span></div></article>
-      <article class="card reveal" style="--glow:rgba(255,107,74,.18)"><span class="no">/ 03</span><h3>Motion &amp; Clips</h3>
-        <p>Kinetic motion graphics and short-form clips for campaigns. Bold type, fast cuts, hook in the first two seconds.</p>
-        <div class="tags"><span>Motion graphics</span><span>Clipping</span><span>Shorts / TikTok / X</span></div></article>
-      <article class="card reveal"><span class="no">/ 04</span><h3>Creator Tools</h3>
-        <p>I build the tools I clip with — auto-clipping software, script-to-video and ClipForge's 9+ free creator tools.</p>
-        <div class="tags"><span>Auto-clipping</span><span>AI video tools</span><span>Vibe-coded apps</span></div></article>
-    </div>
-
-    <div class="band reveal">
-      <div><div class="big"><span data-count="705">0</span><small> USDT</small></div><p>earned on Wahoo Predict — rank #26</p></div>
-      <div><div class="big"><span data-count="556">0</span></div><p>people invited into one funnel</p></div>
-      <div><div class="big"><span data-count="269">0</span></div><p>referrals driven to Ngoat</p></div>
-      <div><div class="big"><span data-count="100">0</span></div><p>creators onboarded, all organic</p></div>
-    </div>
-  </div></section>
-
   <!-- PROOF -->
   <section id="proof"><div class="wrap">
     <p class="kicker mono reveal">Selected proof</p>
@@ -280,6 +252,34 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;position:relative;z-
     <div class="wall" id="wall"></div>
   </div></section>
 
+  <!-- SERVICES -->
+  <section id="services"><div class="wrap">
+    <p class="kicker mono reveal">What I do</p>
+    <h2 class="reveal">Two crafts.<br><span class="out">One goal:</span> <span class="lm">growth.</span></h2>
+    <p class="sub reveal">Most projects hire a marketer and a writer separately, then wonder why the story and the funnel don't match. I run both — plus the motion, clips and tools that make people stop and sign up.</p>
+    <div class="svc">
+      <article class="card reveal"><span class="no">/ 01</span><h3>Referral Growth</h3>
+        <p>Referral funnels, launch strategy and community pushes for prediction markets, DeFi and AI projects — designed around one number: signups.</p>
+        <div class="tags"><span>Referral campaigns</span><span>Launch strategy</span><span>Community growth</span></div></article>
+      <article class="card reveal" style="--glow:rgba(139,124,255,.2)"><span class="no">/ 02</span><h3>Content &amp; Threads</h3>
+        <p>X threads, explainers and launch copy that make complex protocols simple enough to read to the end — and share.</p>
+        <div class="tags"><span>X threads</span><span>Explainers</span><span>Launch copy</span></div></article>
+      <article class="card reveal" style="--glow:rgba(255,107,74,.18)"><span class="no">/ 03</span><h3>Motion &amp; Clips</h3>
+        <p>Kinetic motion graphics and short-form clips for campaigns. Bold type, fast cuts, hook in the first two seconds.</p>
+        <div class="tags"><span>Motion graphics</span><span>Clipping</span><span>TikTok / X</span></div></article>
+      <article class="card reveal"><span class="no">/ 04</span><h3>Creator Tools</h3>
+        <p>I build the tools I clip with — auto-clipping software, script-to-video and ClipForge's 9+ free creator tools.</p>
+        <div class="tags"><span>Auto-clipping</span><span>AI video tools</span><span>Vibe-coded apps</span></div></article>
+    </div>
+
+    <div class="band reveal">
+      <div><div class="big"><span data-count="705">0</span><small> USDT</small></div><p>earned on Wahoo Predict — rank #26</p></div>
+      <div><div class="big"><span data-count="556">0</span></div><p>people invited into one funnel</p></div>
+      <div><div class="big"><span data-count="269">0</span></div><p>referrals driven to Ngoat</p></div>
+      <div><div class="big"><span data-count="100">0</span></div><p>creators onboarded, all organic</p></div>
+    </div>
+  </div></section>
+
   <!-- BUILDS -->
   <section id="builds"><div class="wrap">
     <p class="kicker mono reveal">Recent builds</p>
@@ -288,12 +288,12 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;position:relative;z-
       <a class="build reveal" href="https://unlockclipforge.vercel.app" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#1a2410,#0e0e16)">
         <div><p class="mono" style="color:var(--lime)">Web · Growth tool</p><h3>ClipForge Unlock</h3><p>A follow-to-unlock page gating ClipForge's free AI clip tools for creators. Built, deployed, live.</p></div>
         <p class="go">unlockclipforge.vercel.app ↗</p></a>
-      <a class="build reveal" href="https://www.youtube.com/@ClipVaultClipz" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#241a3d,#0e0e16)">
-        <div><p class="mono" style="color:var(--violet)">YouTube · Shorts</p><h3>ClipVault Clips</h3><p>Crypto / wealth podcast clipping channel — captioned, hook-first Shorts built for campaign briefs.</p></div>
-        <p class="go">youtube/@clipvaultclipz ↗</p></a>
-      <a class="build reveal" href="https://www.youtube.com/@FootageAndFalloutTV" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#33150e,#0e0e16)">
-        <div><p class="mono" style="color:var(--coral)">YouTube · Long + Shorts</p><h3>Footage &amp; Fallout</h3><p>A true-crime / bodycam channel run end to end — sourcing, editing, scheduling, publishing.</p></div>
-        <p class="go">youtube/@footageandfallouttv ↗</p></a>
+      <a class="build reveal" href="https://x.com/ayoadhe/status/2120571364235219009" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#241a3d,#0e0e16)">
+        <div><p class="mono" style="color:var(--violet)">Software · Clipping</p><h3>Auto-Clipping Software</h3><p>Paste a stream or Drive link — it finds the best moments from your campaign brief and clips them. Free, no API needed.</p></div>
+        <p class="go">demo on x ↗</p></a>
+      <a class="build reveal" href="https://x.com/ayoadhe/status/2121173725513167298" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#0e2a33,#0e0e16)">
+        <div><p class="mono" style="color:var(--violet)">AI Tools · Creators</p><h3>12 Creator Tools</h3><p>Script-to-video and 11 more tools for faceless and AI video creators, each with a full guide.</p></div>
+        <p class="go">see it on x ↗</p></a>
       <a class="build reveal" href="https://github.com/HATWHY4041" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#10241c,#0e0e16)">
         <div><p class="mono" style="color:var(--lime)">Code · Experiments</p><h3>GitHub Builds</h3><p>Web3 tools and experiments — prediction markets, payments, games and creator utilities.</p></div>
         <p class="go">github.com/hatwhy4041 ↗</p></a>
@@ -314,7 +314,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 42px;position:relative;z-
         <ul><li>Growth plan + content engine</li><li>Motion graphics &amp; clips</li><li>Creator / referral activation</li></ul>
         <a class="cta" href="https://t.me/ayoadhe" target="_blank" rel="noopener">Book this →</a></article>
       <article class="offer reveal"><h3>Motion &amp; Clips Pack</h3>
-        <p>Campaign motion graphics and short-form clips built for X, TikTok and YouTube Shorts.</p>
+        <p>Campaign motion graphics and short-form clips built for X and TikTok.</p>
         <ul><li>Kinetic campaign pieces</li><li>Podcast / stream clipping</li><li>Hooks, captions, fast cuts</li></ul>
         <a class="cta" href="https://t.me/ayoadhe" target="_blank" rel="noopener">Book this →</a></article>
     </div>
@@ -378,11 +378,10 @@ $('#bento').innerHTML=proof.map(p=>`
 /* X proof wall */
 const wall=[
  {d:'Nov 2026',t:'I vibe-coded an auto-clipping software for clippers',p:'Paste a Twitch, Kick or Drive link — it finds the best moments from your campaign brief and clips them. Free, no API needed.',m:'16.8K',ml:'views on X',u:'https://x.com/ayoadhe/status/2120571364235219009'},
- {d:'Nov 2026',t:'12 creator tools + script-to-video, in one site',p:'Tools built for faceless YouTube and AI video creators — the demo video was made with the tool itself.',m:'12',ml:'tools shipped',u:'https://x.com/ayoadhe/status/2121173725513167298'},
+ {d:'Nov 2026',t:'12 creator tools + script-to-video, in one site',p:'Tools built for faceless and AI video creators — the demo video was made with the tool itself.',m:'12',ml:'tools shipped',u:'https://x.com/ayoadhe/status/2121173725513167298'},
  {d:'Nov 2026',t:'A free tools site: prompts, motion graphics & apps',p:'ChatGPT / Claude prompts, motion-graphics prompts and all my vibe-coded tools, each with a full guide.',m:'9+',ml:'tools on ClipForge',u:'https://x.com/ayoadhe/status/2120796578482897305'},
  {d:'Dec 2026',t:'ClipForge — the clipping tool I actually use',p:'“I made the clipping tool I use btw.” Free AI video generator and auto-clip tools for creators.',m:'clipforge',ml:'.com.ng',u:'https://x.com/ayoadhe/status/2133957359527374962'},
  {d:'Dec 2026',t:'First Content Rewards win — from a single clip',p:'Early traction in paid clipping campaigns, with the dashboard to prove it.',m:'21.2K',ml:'clip views',u:'https://x.com/ayoadhe/status/2136049130120118409'},
- {d:'Dec 2026',t:'A true-crime YouTube channel, built from scratch',p:'Scripts, long video and Shorts shipped in a day — 1,643 views in roughly five hours.',m:'1,643',ml:'views in ~5h',u:'https://x.com/ayoadhe/status/2135993878788616345'},
 ];
 $('#wall').innerHTML=wall.map(w=>`
  <a class="xrow reveal" href="${w.u}" target="_blank" rel="noopener">
