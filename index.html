@@ -267,6 +267,7 @@ h1 .inner .ch{display:inline-block;animation:chup .8s cubic-bezier(.2,.9,.25,1) 
 .plogo{width:52px;height:52px;border-radius:14px;object-fit:contain;background:rgba(242,239,228,.94);padding:7px;margin-bottom:16px;display:block}
 @media(max-width:640px){.pill a{padding:9px 14px;font-size:13px}}
 .mono-tile{display:grid;place-items:center;font-family:Anton,sans-serif;font-size:20px;color:#17142b;letter-spacing:.03em}
+.vid .vlogo{position:absolute;top:20px;right:20px;margin:0}
 </style>
 </head>
 <body>
@@ -389,9 +390,6 @@ h1 .inner .ch{display:inline-block;animation:chup .8s cubic-bezier(.2,.9,.25,1) 
     <p class="kicker mono reveal">Recent builds</p>
     <h2 class="reveal">Always <span class="lm">cooking</span></h2>
     <div class="builds">
-      <a class="build reveal" href="https://unlockclipforge.vercel.app" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#1d1838,#0e0e16)">
-        <div><p class="mono" style="color:var(--lime)">Web · Growth tool</p><h3>ClipForge Unlock</h3><p>A follow-to-unlock page gating ClipForge's free AI clip tools for creators. Built, deployed, live.</p></div>
-        <p class="go">unlockclipforge.vercel.app</p></a>
       <a class="build reveal" href="https://x.com/ayoadhe/status/2120571364235219009" target="_blank" rel="noopener" style="background:linear-gradient(160deg,#241a3d,#0e0e16)">
         <div><p class="mono" style="color:var(--violet)">Software · Clipping</p><h3>Auto-Clipping Software</h3><p>Paste a stream or Drive link — it finds the best moments from your campaign brief and clips them. Free, no API needed.</p></div>
         <p class="go">demo on x</p></a>
@@ -522,13 +520,14 @@ $('#wall').innerHTML=wall.map(w=>`
 
 /* videos & motion clips */
 const vids=[
- {t:'Monica',p:'Campaign motion graphics for Monica, posted on X.',u:'https://x.com/ayoadhe/status/2134166844106064094'},
- {t:'Monica II',p:'More campaign motion graphics for Monica, posted on X.',u:'https://x.com/ayoadhe/status/2127050272618783079'},
- {t:'Bagel Win',p:'Campaign motion graphics for Bagel Win, posted on X.',u:'https://x.com/ayoadhe/status/2121831428031684678'},
+ {t:'Monica',logo:'https://www.google.com/s2/favicons?domain=monica.cash&sz=128',p:'Campaign motion graphics for Monica, posted on X.',u:'https://x.com/ayoadhe/status/2134166844106064094'},
+ {t:'Monica II',logo:'https://www.google.com/s2/favicons?domain=monica.cash&sz=128',p:'More campaign motion graphics for Monica, posted on X.',u:'https://x.com/ayoadhe/status/2127050272618783079'},
+ {t:'Bagel Win',logo:'https://unavatar.io/x/bagel_win',p:'Campaign motion graphics for Bagel Win, posted on X.',u:'https://x.com/ayoadhe/status/2121831428031684678'},
 ];
 $('#vids').innerHTML=vids.map(v=>`
  <a class="vid reveal" href="${v.u}" target="_blank" rel="noopener">
   <span class="play"><i></i></span>
+  <img class="plogo vlogo" src="${v.logo}" alt="${v.t} logo" loading="lazy" onerror="this.remove()">
   <h3>${v.t}</h3><p>${v.p}</p>
   <span class="watch">Watch on X</span>
  </a>`).join('');
