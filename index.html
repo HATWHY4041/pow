@@ -502,7 +502,7 @@ const wall=[
  {d:'Dec 2026',t:'ClipForge — the clipping tool I actually use',p:'“I made the clipping tool I use btw.” Free AI video generator and auto-clip tools for creators.',m:'clipforge',ml:'.com.ng',u:'https://x.com/ayoadhe/status/2133957359527374962'},
  {d:'Dec 2026',t:'First Content Rewards win — from a single clip',p:'Early traction in paid clipping campaigns, with the dashboard to prove it.',m:'21.2K',ml:'clip views',u:'https://x.com/ayoadhe/status/2136049130120118409'},
 ];
-$('#wall').innerHTML=wall.map(w=>`
+const _w=$('#wall'); if(_w)_w.innerHTML=wall.map(w=>`
  <a class="xrow reveal" href="${w.u}" target="_blank" rel="noopener">
   <span class="date mono">${w.d}</span>
   <span><h3>${w.t}</h3><p>${w.p}</p></span>
