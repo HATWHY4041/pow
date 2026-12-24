@@ -244,34 +244,29 @@ h2.in::after{width:130px}
 #glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(139,124,255,.14),transparent 65%);transform:translate(-50%,-50%);left:-600px;top:-600px}
 @media(hover:none){#glow{display:none}}
 
-/* --- light theme --- */
-:root{--bg:#f7f4ec;--bg2:#fffdf7;--panel:#ffffff;--panel2:#f1ebff;--cream:#1a1633;--muted:#5d5878;--lime:#6c4dff;--violet:#00a8c8;--line:rgba(26,22,51,.14)}
-body{background:var(--bg);color:var(--cream)}
-body::before{background:radial-gradient(700px 420px at 85% -5%,rgba(0,168,200,.20),transparent 60%),radial-gradient(640px 420px at -10% 32%,rgba(108,77,255,.16),transparent 60%),radial-gradient(760px 520px at 110% 78%,rgba(255,107,74,.14),transparent 60%)}
-body::after{background-image:linear-gradient(rgba(26,22,51,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(26,22,51,.05) 1px,transparent 1px)}
-header{background:rgba(247,244,236,.82)}
-.badge{background:rgba(255,255,255,.7)}
-.btn.ghost{border-color:rgba(26,22,51,.35)}
-.sticker.s2{background:#ffffff;color:var(--cream)}
-.portrait .arch{box-shadow:0 40px 80px rgba(108,77,255,.28)}
-.ticker{box-shadow:0 18px 40px rgba(108,77,255,.30)}
-.card{background:linear-gradient(160deg,#ffffff,#f3efff);box-shadow:0 10px 30px rgba(26,22,51,.06)}
-.tags span{background:rgba(108,77,255,.07)}
-.xrow:hover{background:rgba(108,77,255,.06)}
-.build{background:linear-gradient(160deg,#efe9ff,#e2f6fb)!important;box-shadow:0 10px 30px rgba(26,22,51,.07)}
-.build p{color:var(--muted)}
-.contact .box{background:linear-gradient(150deg,#ffffff,#efe9ff)}
-.contact .box::after{-webkit-text-stroke:1px rgba(26,22,51,.14)}
-.proj a,.proj div.projcard{background:linear-gradient(160deg,#ffffff,#f0ebff);box-shadow:0 10px 30px rgba(26,22,51,.06)}
-.vid{background:linear-gradient(150deg,#efe9ff,#dff5fb);box-shadow:0 10px 30px rgba(26,22,51,.07)}
-.vid .play i{border-left-color:#ffffff}
-.orb{opacity:.28}
-.orb.a{background:#b7a6ff}.orb.b{background:#8fe3f5}
-#glow{background:radial-gradient(circle,rgba(108,77,255,.16),transparent 65%)}
-.proj a:hover,.vid:hover,.card:hover,.build:hover,.offer:hover{box-shadow:0 22px 44px rgba(108,77,255,.22),0 0 0 1px rgba(108,77,255,.35)}
-.offer{background:linear-gradient(160deg,#ffffff,#f3efff)}
-.pcard{background:#ffffff}
-.pcard .cat{background:rgba(255,255,255,.92);color:var(--lime);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+
+/* --- damian-inspired design system, abdul colours --- */
+body::after{background-image:radial-gradient(rgba(242,239,228,.13) 1.2px,transparent 1.3px);background-size:26px 26px;mask-image:linear-gradient(to bottom,black,transparent 85%)}
+h1,h2{font-family:'Space Grotesk',sans-serif;font-weight:700;text-transform:lowercase;letter-spacing:-.03em}
+h1{font-size:clamp(72px,12vw,160px)}
+h2{font-size:clamp(44px,6.6vw,82px)}
+h1 .out,h2 .out{-webkit-text-stroke:2px var(--cream)}
+h1 .inner .ch{display:inline-block;animation:chup .8s cubic-bezier(.2,.9,.25,1) both}
+@keyframes chup{from{transform:translateY(110%) rotate(4deg);opacity:0}to{transform:none;opacity:1}}
+.proj{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:6px 2px 22px;cursor:grab;scrollbar-width:none}
+.proj::-webkit-scrollbar{display:none}
+.proj>*{flex:0 0 min(340px,84vw);scroll-snap-align:start}
+.proj.dragging{cursor:grabbing;scroll-snap-type:none}
+.railhint{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+.pill{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:70;display:flex;gap:6px;align-items:center;background:rgba(18,18,29,.88);backdrop-filter:blur(14px);border:1px solid rgba(139,124,255,.45);border-radius:999px;padding:7px;box-shadow:0 22px 50px rgba(0,0,0,.5);animation:pillin 1s cubic-bezier(.2,1.4,.3,1) .8s both}
+@keyframes pillin{from{transform:translate(-50%,90px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.pill a{padding:10px 20px;border-radius:999px;font-weight:700;font-size:14px;transition:.2s}
+.pill a.main{background:var(--lime);color:#fff}
+.pill a:hover{transform:translateY(-2px)}
+.pill .sq{width:9px;height:9px;background:var(--violet);border-radius:2px;margin:0 4px}
+.plogo{width:52px;height:52px;border-radius:14px;object-fit:contain;background:rgba(242,239,228,.94);padding:7px;margin-bottom:16px;display:block}
+@media(max-width:640px){.pill a{padding:9px 14px;font-size:13px}}
+.mono-tile{display:grid;place-items:center;font-family:Anton,sans-serif;font-size:20px;color:#17142b;letter-spacing:.03em}
 </style>
 </head>
 <body>
@@ -319,19 +314,19 @@ header{background:rgba(247,244,236,.82)}
   <section id="projects"><div class="wrap">
     <p class="kicker mono reveal">Projects I've worked with</p>
     <h2 class="reveal">Brands that<br><span class="lm">trusted the push.</span></h2>
-    <p class="sub reveal">Prediction markets, perps, AI tools, creator platforms and casino — growth, content and motion across all of them.</p>
+    <p class="sub reveal">Prediction markets, perps, AI tools, creator platforms and casino — growth, content and motion across all of them.</p><p class="railhint">drag / swipe</p>
     <div class="proj">
-      <div class="projcard reveal"><span class="role">Creator</span><h3>Gambit</h3><p>Creator content for the prediction-markets platform.</p></div>
-      <div class="projcard reveal"><span class="role">Creator · Clipping</span><h3>1win</h3><p>Campaign clips and creator content for the casino brand.</p></div>
-      <div class="projcard reveal"><span class="role">Referral growth</span><h3>Wahoo Predict</h3><p>556 people invited, 705 USDT earned, rank #26.</p></div>
-      <div class="projcard reveal"><span class="role">Referral growth</span><h3>Crowtado</h3><p>238 signups driven to the AI-tasks platform.</p></div>
-      <div class="projcard reveal"><span class="role">Referral growth</span><h3>Gib.work</h3><p>360 referrals in the funnel at $1,000 per referral.</p></div>
-      <div class="projcard reveal"><span class="role">Referral growth</span><h3>Ngoat</h3><p>269 referrals driven into the trading game.</p></div>
-      <div class="projcard reveal"><span class="role">Creator onboarding</span><h3>Traction</h3><p>51 creators brought on, all organic.</p></div>
-      <div class="projcard reveal"><span class="role">Creator onboarding</span><h3>Pleco Creators</h3><p>49 creators approved from 151 applications.</p></div>
-      <div class="projcard reveal"><span class="role">Motion graphics</span><h3>Monica</h3><p>Campaign motion graphics and clips for the money app.</p></div>
-      <div class="projcard reveal"><span class="role">Motion graphics</span><h3>Bagel Win</h3><p>Campaign motion graphics and clips.</p></div>
-      <a class="reveal" href="https://clipforge.com.ng" target="_blank" rel="noopener"><span class="role">Founder · Builder</span><h3>ClipForge</h3><p>My own free AI clip maker and creator tools. clipforge.com.ng</p></a>
+      <div class="projcard reveal"><span class="role">Creator</span><img class="plogo" src="https://gambitmarkets.com/favicon.ico" alt="Gambit logo" loading="lazy" onerror="this.remove()"><h3>Gambit</h3><p>Creator content for the prediction-markets platform.</p></div>
+      <div class="projcard reveal"><span class="role">Creator · Clipping</span><img class="plogo" src="https://www.google.com/s2/favicons?domain=1win.com&sz=128" alt="1win logo" loading="lazy" onerror="this.remove()"><h3>1win</h3><p>Campaign clips and creator content for the casino brand.</p></div>
+      <div class="projcard reveal"><span class="role">Referral growth</span><img class="plogo" src="https://www.google.com/s2/favicons?domain=wahoopredict.com&sz=128" alt="Wahoo Predict logo" loading="lazy" onerror="this.remove()"><h3>Wahoo Predict</h3><p>556 people invited, 705 USDT earned, rank #26.</p></div>
+      <div class="projcard reveal"><span class="role">Referral growth</span><img class="plogo" src="https://www.google.com/s2/favicons?domain=crowtado.com&sz=128" alt="Crowtado logo" loading="lazy" onerror="this.remove()"><h3>Crowtado</h3><p>238 signups driven to the AI-tasks platform.</p></div>
+      <div class="projcard reveal"><span class="role">Referral growth</span><img class="plogo" src="https://gib.work/images/work_logo.png" alt="Gib.work logo" loading="lazy" onerror="this.remove()"><h3>Gib.work</h3><p>360 referrals in the funnel at $1,000 per referral.</p></div>
+      <div class="projcard reveal"><span class="role">Referral growth</span><img class="plogo" src="https://www.ngoat.xyz/images/logo.png" alt="Ngoat logo" loading="lazy" onerror="this.remove()"><h3>Ngoat</h3><p>269 referrals driven into the trading game.</p></div>
+      <div class="projcard reveal"><span class="role">Creator onboarding</span><img class="plogo" src="https://usetraction.xyz/favicon.ico" alt="Traction logo" loading="lazy" onerror="this.remove()"><h3>Traction</h3><p>51 creators brought on, all organic.</p></div>
+      <div class="projcard reveal"><span class="role">Creator onboarding</span><img class="plogo" src="https://creators.pleco.xyz/favicon.ico" alt="Pleco Creators logo" loading="lazy" onerror="this.remove()"><h3>Pleco Creators</h3><p>49 creators approved from 151 applications.</p></div>
+      <div class="projcard reveal"><span class="role">Motion graphics</span><img class="plogo" src="https://www.google.com/s2/favicons?domain=monica.cash&sz=128" alt="Monica logo" loading="lazy" onerror="this.remove()"><h3>Monica</h3><p>Campaign motion graphics and clips for the money app.</p></div>
+      <div class="projcard reveal"><span class="role">Motion graphics</span><span class="plogo mono-tile">BW</span><h3>Bagel Win</h3><p>Campaign motion graphics and clips.</p></div>
+      <a class="reveal" href="https://clipforge.com.ng" target="_blank" rel="noopener"><span class="role">Founder · Builder</span><img class="plogo" src="https://clipforge.com.ng/favicon.ico" alt="ClipForge logo" loading="lazy" onerror="this.remove()"><h3>ClipForge</h3><p>My own free AI clip maker and creator tools. clipforge.com.ng</p></a>
     </div>
   </div></section>
 
@@ -414,7 +409,7 @@ header{background:rgba(247,244,236,.82)}
   <section id="hackathons"><div class="wrap">
     <p class="kicker mono reveal">Hackathon submissions</p>
     <h2 class="reveal">Built under<br><span class="lm">deadline pressure.</span></h2>
-    <p class="sub reveal">Twelve submissions across NEAR, Stellar, Celo, Solana, Zcash and more — original ideas, shipped live, every one checkable.</p>
+    <p class="sub reveal">Twelve submissions across NEAR, Stellar, Celo, Solana, Zcash and more — original ideas, shipped live, every one checkable.</p><p class="railhint">drag / swipe</p>
     <div class="proj">
       <a class="reveal" href="https://latefee-flame.vercel.app" target="_blank" rel="noopener"><span class="role">Stellar Hacks: Full Orbit</span><h3>LateFee</h3><p>Flight delay cover on Stellar — your flight is late, you get paid by the minute. No claims.</p></a>
       <a class="reveal" href="https://github.com/HATWHY4041/swarm-bazaar" target="_blank" rel="noopener"><span class="role">NEAR Hackathon · AI Swarms</span><h3>Swarm Bazaar</h3><p>A pixel-art market where AI agents with their own NEAR wallets bid for your job and get paid onchain.</p></a>
@@ -557,6 +552,15 @@ $$('.proj a,.proj div.projcard,.vid,.card,.build,.offer').forEach(el=>{
  el.addEventListener('pointerleave',()=>el.style.transform='');});
 $$('.proj,.vids,.svc,.builds,.offers,.bento').forEach(g=>[...g.children].forEach((c,i)=>c.style.transitionDelay=(i%6*70)+'ms'));
 
+
+/* per-letter hero + drag rails */
+$$('h1 .inner').forEach((el,row)=>{const nodes=[...el.childNodes];el.innerHTML='';
+ nodes.forEach(n=>{const txt=n.textContent;[...txt].forEach((c,i)=>{const sp=document.createElement('span');sp.className='ch'+(n.nodeType===1?' '+n.className:'');sp.textContent=c;sp.style.animationDelay=(row*160+i*55)+'ms';el.appendChild(sp);});});});
+$$('.proj').forEach(rail=>{let down=false,sx=0,sl=0;
+ rail.addEventListener('pointerdown',e=>{down=true;sx=e.clientX;sl=rail.scrollLeft;rail.classList.add('dragging');});
+ addEventListener('pointermove',e=>{if(down)rail.scrollLeft=sl-(e.clientX-sx);});
+ addEventListener('pointerup',()=>{down=false;rail.classList.remove('dragging');});});
+
 /* proof modal */
 const modal=$('#modal'),modalImg=$('#modalImg');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-proof]');
@@ -564,5 +568,6 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-proof]');
  if(e.target===modal||e.target.id==='modalClose')modal.classList.remove('open');});
 addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open');});
 </script>
+<div class="pill"><span class="sq"></span><a class="main" href="https://t.me/ayoadhe" target="_blank" rel="noopener">let's talk</a><a href="https://x.com/ayoadhe" target="_blank" rel="noopener">@ayoadhe</a></div>
 </body>
 </html>
