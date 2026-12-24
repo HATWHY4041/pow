@@ -286,6 +286,41 @@ footer{padding:22px 0 92px}
 .ticker{margin:6px 0}
 .railhint{margin-top:10px}
 .proj{padding-bottom:14px}
+
+/* --- green & white theme --- */
+:root{--bg:#f6fbf7;--bg2:#ffffff;--panel:#ffffff;--panel2:#e9f7ee;--cream:#0b2417;--muted:#4d6357;--lime:#00a651;--violet:#22c55e;--coral:#00a651;--line:rgba(11,36,23,.14)}
+body{background:var(--bg);color:var(--cream)}
+body::before{background:radial-gradient(700px 420px at 85% -5%,rgba(34,197,94,.22),transparent 60%),radial-gradient(640px 420px at -10% 32%,rgba(0,166,81,.16),transparent 60%),radial-gradient(760px 520px at 110% 78%,rgba(134,239,172,.25),transparent 60%)}
+body::after{background-image:radial-gradient(rgba(11,36,23,.14) 1.2px,transparent 1.3px)}
+header{background:rgba(246,251,247,.86)}
+.badge{background:rgba(255,255,255,.75)}
+.btn.ghost{border-color:rgba(11,36,23,.35)}
+.sticker.s2{background:#ffffff;color:var(--cream)}
+.sticker.s3{color:#ffffff}
+#role{color:#ffffff}
+.portrait .arch{border-color:rgba(0,166,81,.5);box-shadow:0 40px 80px rgba(0,166,81,.25)}
+.ticker{box-shadow:0 18px 40px rgba(0,166,81,.30)}
+.card{background:linear-gradient(160deg,#ffffff,#ecf8f0);box-shadow:0 10px 30px rgba(11,36,23,.06)}
+.tags span{background:rgba(0,166,81,.08)}
+.xrow:hover{background:rgba(0,166,81,.06)}
+.contact .box{background:linear-gradient(150deg,#ffffff,#e7f6ec);border-color:rgba(0,166,81,.4)}
+.contact .box::after{-webkit-text-stroke:1px rgba(11,36,23,.14)}
+.proj a,.proj div.projcard{background:linear-gradient(160deg,#ffffff,#eaf7ee);box-shadow:0 10px 30px rgba(11,36,23,.06)}
+.vid{background:linear-gradient(150deg,#eaf7ee,#d9f2e2);box-shadow:0 10px 30px rgba(11,36,23,.07)}
+.vid .play i{border-left-color:#ffffff}
+.orb{opacity:.30}
+.orb.a{background:#86efac}.orb.b{background:#4ade80}
+#glow{background:radial-gradient(circle,rgba(0,166,81,.18),transparent 65%)}
+.proj a:hover,.vid:hover,.card:hover,.offer:hover{box-shadow:0 22px 44px rgba(0,166,81,.22),0 0 0 1px rgba(0,166,81,.4);border-color:rgba(0,166,81,.5)}
+.offer{background:linear-gradient(160deg,#ffffff,#ecf8f0)}
+.pcard{background:#ffffff}
+.pcard .cat{background:rgba(255,255,255,.92);color:var(--lime)}
+.pill{background:rgba(255,255,255,.92);border-color:rgba(0,166,81,.5);box-shadow:0 22px 50px rgba(11,36,23,.18)}
+.pill .sq{background:var(--violet)}
+.band{box-shadow:0 30px 70px rgba(0,166,81,.25)}
+.hire:hover{box-shadow:0 10px 28px rgba(0,166,81,.35)}
+.btn.lime:hover{box-shadow:0 16px 36px rgba(0,166,81,.32)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,166,81,.5)}70%{box-shadow:0 0 0 9px rgba(0,166,81,0)}100%{box-shadow:0 0 0 0 rgba(0,166,81,0)}}
 </style>
 </head>
 <body>
